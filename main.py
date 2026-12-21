@@ -31,13 +31,16 @@ def solve_maze(maze):
     dist_a = 0
     dist_b = 0
     wall = 35  # '#'
+    # Neighbour offsets, bound once: the inner loop is the hot path.
+    offsets = (-width, width, -1, 1)
     while front_a and front_b:
         if len(front_a) <= len(front_b):
             dist_a += 1
             nxt = []
             append = nxt.append
             for pos in front_a:
-                for nb in (pos - width, pos + width, pos - 1, pos + 1):
+                for off in offsets:
+                    nb = pos + off
                     cell = grid[nb]
                     if cell == 2:
                         # nb is in E's visited region. Its distance from E is
@@ -60,7 +63,8 @@ def solve_maze(maze):
             nxt = []
             append = nxt.append
             for pos in front_b:
-                for nb in (pos - width, pos + width, pos - 1, pos + 1):
+                for off in offsets:
+                    nb = pos + off
                     cell = grid[nb]
                     if cell == 1:
                         return dist_a + dist_b
